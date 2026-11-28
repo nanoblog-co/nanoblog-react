@@ -1,0 +1,67 @@
+{
+  "name": "@nanoblog/react",
+  "version": "1.0.0",
+  "description": "React hooks and components for Nanoblog posts and changelogs",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "tsx --tsconfig tsconfig.test.json --test test/*.test.tsx",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "nanoblog",
+    "react",
+    "hooks",
+    "cms",
+    "headless",
+    "blog",
+    "changelog"
+  ],
+  "license": "MIT",
+  "author": "Nanoblog",
+  "homepage": "https://nanoblog.co/docs/embed/javascript-sdk",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nanoblog-co/nanoblog-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nanoblog-co/nanoblog-react/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@nanoblog/js": "^1.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "react": "^19",
+    "react-dom": "^19",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.2"
+  }
+}
